@@ -15,15 +15,15 @@ function StatCard({
   subLabel?: string;
   highlight?: 'success' | 'warning' | 'danger';
 }) {
-  const valueColor = highlight === 'success' ? 'text-emerald-600' :
-    highlight === 'warning' ? 'text-amber-600' :
-    highlight === 'danger' ? 'text-red-600' : 'text-slate-900';
+  const valueColor = highlight === 'success' ? 'text-emerald-500' :
+    highlight === 'warning' ? 'text-amber-500' :
+    highlight === 'danger' ? 'text-red-500' : 'text-surface-900';
 
   return (
-    <div className="bg-white rounded-lg border border-slate-200 p-3">
-      <div className="text-xs text-slate-500 mb-1">{label}</div>
-      <div className={`text-xl font-bold ${valueColor}`}>{value}</div>
-      {subLabel && <div className="text-xs text-slate-400 mt-0.5">{subLabel}</div>}
+    <div className="bg-white rounded-xl border border-surface-200 p-3 shadow-card">
+      <div className="text-xs text-surface-400 mb-1">{label}</div>
+      <div className={`text-lg font-bold ${valueColor}`}>{value}</div>
+      {subLabel && <div className="text-xs text-surface-400 mt-0.5">{subLabel}</div>}
     </div>
   );
 }
@@ -31,8 +31,8 @@ function StatCard({
 export default function EvaluationDashboard({ cases }: EvaluationDashboardProps) {
   if (!cases || cases.length === 0) {
     return (
-      <div className="bg-slate-50 border-t border-slate-200 p-4">
-        <div className="text-center text-sm text-slate-500 py-4">
+      <div className="bg-surface-50 border-t border-surface-200 p-4">
+        <div className="text-center text-xs text-surface-400 py-4">
           暂无评测数据
         </div>
       </div>
@@ -80,10 +80,10 @@ export default function EvaluationDashboard({ cases }: EvaluationDashboardProps)
     .map(([type, count]) => ({ type, count }));
 
   return (
-    <div className="bg-slate-50 border-t border-slate-200 p-4">
+    <div className="bg-surface-50 border-t border-surface-200 p-4">
       <div className="flex items-center justify-between mb-4">
-        <h3 className="text-sm font-semibold text-slate-900">评测看板</h3>
-        <span className="text-xs text-slate-500">
+        <h3 className="text-xs font-semibold text-surface-900">评测看板</h3>
+        <span className="text-xs text-surface-400">
           共 {cases.length} 条 Case
         </span>
       </div>
@@ -100,27 +100,27 @@ export default function EvaluationDashboard({ cases }: EvaluationDashboardProps)
       </div>
 
       {/* V1 vs V2 comparison bar */}
-      <div className="bg-white rounded-lg border border-slate-200 p-3 mb-4">
-        <div className="text-xs text-slate-500 mb-2">V1 vs V2 平均分对比</div>
-        <div className="flex items-center gap-3">
+      <div className="bg-white rounded-xl border border-surface-200 p-4 mb-4 shadow-card">
+        <div className="text-xs font-semibold text-surface-500 uppercase tracking-wider mb-3">V1 vs V2 平均分对比</div>
+        <div className="flex items-center gap-4">
           <div className="flex-1">
-            <div className="flex justify-between text-xs mb-1">
-              <span className="text-slate-600">V1: {v1Avg}</span>
+            <div className="flex justify-between items-center mb-1.5">
+              <span className="text-xs text-surface-500">V1: {v1Avg}</span>
             </div>
-            <div className="h-3 bg-slate-100 rounded-full overflow-hidden">
+            <div className="h-2.5 bg-surface-100 rounded-full overflow-hidden">
               <div
-                className="h-full bg-slate-400 rounded-full"
+                className="h-full bg-surface-400 rounded-full transition-all duration-700"
                 style={{ width: `${v1Avg}%` }}
               />
             </div>
           </div>
           <div className="flex-1">
-            <div className="flex justify-between text-xs mb-1">
-              <span className="text-emerald-600">V2: {v2Avg}</span>
+            <div className="flex justify-between items-center mb-1.5">
+              <span className="text-xs text-brand-500 font-medium">V2: {v2Avg}</span>
             </div>
-            <div className="h-3 bg-slate-100 rounded-full overflow-hidden">
+            <div className="h-2.5 bg-surface-100 rounded-full overflow-hidden">
               <div
-                className="h-full bg-emerald-500 rounded-full"
+                className="h-full bg-gradient-to-r from-brand-400 to-accent-400 rounded-full transition-all duration-700"
                 style={{ width: `${v2Avg}%` }}
               />
             </div>
@@ -130,19 +130,19 @@ export default function EvaluationDashboard({ cases }: EvaluationDashboardProps)
 
       {/* Top error types */}
       {topErrorTypes.length > 0 && (
-        <div className="bg-white rounded-lg border border-slate-200 p-3">
-          <div className="text-xs text-slate-500 mb-2">Top 错误类型</div>
+        <div className="bg-white rounded-xl border border-surface-200 p-4 shadow-card">
+          <div className="text-xs font-semibold text-surface-500 uppercase tracking-wider mb-3">Top 错误类型</div>
           <div className="space-y-2">
             {topErrorTypes.map((item, idx) => (
-              <div key={idx} className="flex items-center gap-2">
-                <span className="text-xs text-slate-600 w-24 truncate">{item.type}</span>
-                <div className="flex-1 h-4 bg-slate-100 rounded-full overflow-hidden">
+              <div key={idx} className="flex items-center gap-3">
+                <span className="text-xs text-surface-600 w-28 truncate">{item.type}</span>
+                <div className="flex-1 h-2 bg-surface-100 rounded-full overflow-hidden">
                   <div
-                    className="h-full bg-red-400 rounded-full"
+                    className="h-full bg-red-400 rounded-full transition-all duration-700"
                     style={{ width: `${(item.count / cases.length) * 100}%` }}
                   />
                 </div>
-                <span className="text-xs text-slate-500 w-8 text-right">{item.count}</span>
+                <span className="text-xs text-surface-400 w-6 text-right">{item.count}</span>
               </div>
             ))}
           </div>

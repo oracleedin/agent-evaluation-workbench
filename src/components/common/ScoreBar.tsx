@@ -15,22 +15,22 @@ export default function ScoreBar({
 
   const getColor = () => {
     if (score >= 4) return 'bg-emerald-500';
-    if (score >= 3) return 'bg-blue-500';
+    if (score >= 3) return 'bg-brand-500';
     if (score >= 2) return 'bg-amber-500';
     return 'bg-red-500';
   };
 
   return (
     <div className="space-y-1">
-      <div className="flex justify-between items-center text-sm">
-        <span className="text-gray-600">{label}</span>
+      <div className="flex justify-between items-center">
+        <span className="text-xs text-surface-500">{label}</span>
         {showValue && (
-          <span className="font-medium text-gray-900">{score}/{maxScore}</span>
+          <span className="text-xs font-semibold text-surface-700">{score}/{maxScore}</span>
         )}
       </div>
-      <div className="h-2 bg-gray-100 rounded-full overflow-hidden">
+      <div className="h-2 bg-surface-100 rounded-full overflow-hidden">
         <div
-          className={`h-full rounded-full transition-all duration-500 ${getColor()}`}
+          className={`h-full rounded-full transition-all duration-500 ease-out ${getColor()}`}
           style={{ width: `${percentage}%` }}
         />
       </div>

@@ -8,15 +8,15 @@ interface EmptyStateProps {
 
 export default function EmptyState({ icon, title, description }: EmptyStateProps) {
   return (
-    <div className="flex flex-col items-center justify-center py-12 px-4 text-center">
+    <div className="flex flex-col items-center justify-center py-10 px-4 text-center">
       {icon && (
-        <div className="mb-4 text-gray-400">
+        <div className="mb-3 text-surface-300">
           {icon}
         </div>
       )}
-      <h3 className="text-sm font-medium text-gray-900 mb-1">{title}</h3>
+      <h3 className="text-sm font-medium text-surface-700 mb-1">{title}</h3>
       {description && (
-        <p className="text-sm text-gray-500">{description}</p>
+        <p className="text-xs text-surface-400">{description}</p>
       )}
     </div>
   );
